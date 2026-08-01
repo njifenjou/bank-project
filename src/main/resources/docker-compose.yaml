@@ -1,0 +1,23 @@
+#spring:
+#  application:
+#    name: bank-api
+
+services:
+
+  postgres:
+    image: postgres
+    container_name: bank-api
+    restart: always
+    ports:
+      - '5433:5432'
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: bank
+
+  adminer:
+    container_name: adminer-4.17.1
+    image: adminer:4.17.1
+    restart: always
+    ports:
+      - 9080:8080
